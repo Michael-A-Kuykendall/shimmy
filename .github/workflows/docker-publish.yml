@@ -3,14 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       publish_images:
-        description: Publish only versioned 2.6.6 after BOTH native gates pass; never latest
+        description: Publish only versioned 2.7.1 after BOTH native gates pass; never latest
         type: boolean
         required: true
         default: false
 permissions:
   contents: read
 concurrency:
-  group: versioned-container-2.6.6
+  group: versioned-container-2.7.1
   cancel-in-progress: false
 jobs:
   build:
@@ -32,14 +32,14 @@ jobs:
       - name: Prepare immutable licensed release binary
         run: python3 .github/scripts/container_distribution.py prepare --arch ${{ matrix.arch }} --context build-context
       - name: Build native image without Cargo
-        run: docker build -f deploy/Dockerfile -t shimmy:2.6.6-${{ matrix.arch }} build-context
+        run: docker build -f deploy/Dockerfile -t shimmy:2.7.1-${{ matrix.arch }} build-context
       - name: Download exact startup catalog fixture
         run: curl --fail --location --retry 2 --output Qwen3-0.6B-Q4_K_M.gguf https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf
       - name: Native version architecture licensing and authentication gate
-        run: python3 .github/scripts/container_distribution.py test --arch ${{ matrix.arch }} --image shimmy:2.6.6-${{ matrix.arch }} --model Qwen3-0.6B-Q4_K_M.gguf --output results/${{ matrix.arch }}.json
+        run: python3 .github/scripts/container_distribution.py test --arch ${{ matrix.arch }} --image shimmy:2.7.1-${{ matrix.arch }} --model Qwen3-0.6B-Q4_K_M.gguf --output results/${{ matrix.arch }}.json
       - name: Save exact tested image
         run: |
-          docker save shimmy:2.6.6-${{ matrix.arch }} | gzip -1 > results/image-${{ matrix.arch }}.tar.gz
+          docker save shimmy:2.7.1-${{ matrix.arch }} | gzip -1 > results/image-${{ matrix.arch }}.tar.gz
           sha256sum results/image-${{ matrix.arch }}.tar.gz > results/image-${{ matrix.arch }}.sha256
       - uses: actions/upload-artifact@v4
         with:
@@ -69,7 +69,7 @@ jobs:
           IMAGE=ghcr.io/michael-a-kuykendall/shimmy
           OLD=$(docker buildx imagetools inspect "$IMAGE:latest" --format '{{.Manifest.Digest}}')
           test "$OLD" = sha256:16e3762b2d18ff57408a83177a44a933ca8771058aa43a5da2c7115dadae9906
-          if docker buildx imagetools inspect "$IMAGE:2.6.6" >/dev/null 2>&1; then
+          if docker buildx imagetools inspect "$IMAGE:2.7.1" >/dev/null 2>&1; then
             echo 'Version already exists; stop instead of overwriting.' >&2
             exit 1
           fi
@@ -77,9 +77,9 @@ jobs:
           for ARCH in amd64 arm64; do
             sha256sum -c "results/image-$ARCH.sha256"
             docker load -i "results/image-$ARCH.tar.gz"
-            docker tag "shimmy:2.6.6-$ARCH" "$IMAGE:2.6.6-$ARCH"
-            docker push "$IMAGE:2.6.6-$ARCH"
+            docker tag "shimmy:2.7.1-$ARCH" "$IMAGE:2.7.1-$ARCH"
+            docker push "$IMAGE:2.7.1-$ARCH"
           done
-          docker buildx imagetools create --tag "$IMAGE:2.6.6" "$IMAGE:2.6.6-amd64" "$IMAGE:2.6.6-arm64"
-          docker buildx imagetools inspect "$IMAGE:2.6.6"
+          docker buildx imagetools create --tag "$IMAGE:2.7.1" "$IMAGE:2.7.1-amd64" "$IMAGE:2.7.1-arm64"
+          docker buildx imagetools inspect "$IMAGE:2.7.1"
           test "$(docker buildx imagetools inspect "$IMAGE:latest" --format '{{.Manifest.Digest}}')" = "$OLD"

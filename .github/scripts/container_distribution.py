@@ -2,14 +2,14 @@
 """Prepare immutable release payloads and test real native container boundaries."""
 import argparse, hashlib, json, os, pathlib, platform, secrets, socket, subprocess, tarfile, time, urllib.error, urllib.request
 VALUES={
-"amd64":("x86_64","13c5ea0b7c32e7021542a94ad961347b6b2a86deb834a1652f6e93e0e7204cf9","a22a6bd314eb26ac888ff2aa69e8306e975f504f90cf4bc20a2f8bf6194580d4"),
-"arm64":("arm64","9916f1279d1a2d3eced746836fecbbe277f4816d21e06da45ebc6596f22f812e","5387a053d6be0d6562d797173f617a2390894d6076689eaf0cb06c8a68f9287a")}
+"amd64":("x86_64","7b43e847e8887dff21208869129cf3731a175437397ba533a4992b03314108b8","402a2ca83aa844f1f12ec301d83311b5579826711ffdfdccd8a681c1c44290a5"),
+"arm64":("arm64","4cb6d9acf706fc98b420fc10e40b332b3c81c4152ec263752be458e5e5aba334","74f248cd8c312d68e3955b814c33d9840e7a609c2584863674091d626adf5682")}
 def run(*args):
     return subprocess.check_output(args,text=True).strip()
 def prepare(arch,root,archive=None):
     suffix,archive_sha,binary_sha=VALUES[arch]
     root.mkdir(parents=True,exist_ok=True)
-    blob=pathlib.Path(archive).read_bytes() if archive else urllib.request.urlopen("https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.6/shimmy-linux-"+suffix+".tar.gz",timeout=120).read()
+    blob=pathlib.Path(archive).read_bytes() if archive else urllib.request.urlopen("https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.1/shimmy-linux-"+suffix+".tar.gz",timeout=120).read()
     assert hashlib.sha256(blob).hexdigest()==archive_sha
     bundle=root/"bundle.tar.gz";bundle.write_bytes(blob)
     payload=root/"payload";payload.mkdir()
@@ -32,7 +32,7 @@ def test(image,arch,out,model):
     assert native==arch
     inspected=json.loads(run("docker","image","inspect",image))[0]
     assert inspected["Architecture"]==arch and inspected["Config"]["User"]=="1001:1001"
-    assert "2.6.6" in run("docker","run","--rm",image,"--version")
+    assert "2.7.1" in run("docker","run","--rm",image,"--version")
     assert "serve" in run("docker","run","--rm",image,"--help")
     sha=run("docker","run","--rm","--entrypoint","sha256sum",image,"/usr/local/bin/shimmy").split()[0]
     assert sha==VALUES[arch][2]
@@ -61,7 +61,7 @@ def test(image,arch,out,model):
         authorized,body=request(port,"/v1/models",key)
         assert anonymous==wrong==401 and authorized==200
         assert isinstance(json.loads(body)["data"],list)
-        result=dict(architecture=arch,binary_sha256=sha,user="1001:1001",version="2.6.6",license_grant=True,third_party_notices=True,os_notices=True,native=True,missing_key_rejected=True,health=health,anonymous=anonymous,wrong_key=wrong,authorized=authorized,image_id=inspected["Id"],base_digest="sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc",source="21c7d28381352e1cafc55e84ba941b48d2b12d3e")
+        result=dict(architecture=arch,binary_sha256=sha,user="1001:1001",version="2.7.1",license_grant=True,third_party_notices=True,os_notices=True,native=True,missing_key_rejected=True,health=health,anonymous=anonymous,wrong_key=wrong,authorized=authorized,image_id=inspected["Id"],base_digest="sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc",source="d285eab66bb2efc0033eb8526efc9916b79e6a60")
         out.write_text(json.dumps(result,indent=2)+"\n")
     finally:subprocess.run(["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 def main():
