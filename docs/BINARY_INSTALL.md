@@ -12,6 +12,8 @@ Skip any platform without a matching archive and checksum.
 | macOS ARM64 | shimmy-macos-arm64.tar.gz |
 | Windows x86-64 | shimmy-windows-x86_64.zip |
 
+The Linux ARM64 binary now requires glibc 2.39 or newer (Ubuntu 24.04, Debian 13). This is a change from 2.6.6. Requirements for other platforms are unchanged.
+
 ## Linux x86-64
 
 In a directory containing just the checksum list and the selected archive, run

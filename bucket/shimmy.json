@@ -1,5 +1,5 @@
 {
-  "version": "2.6.7",
+  "version": "2.7.0",
   "description": "Local model inference server with the default Airframe engine",
   "homepage": "https://github.com/Michael-A-Kuykendall/shimmy",
   "license": {
@@ -8,8 +8,8 @@
   },
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-windows-x86_64.zip",
-      "hash": "eb1f6b0a67b4988f4d77d60e2b0040156c816a9eb2ad963907ef55fe62a87d7d"
+      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-windows-x86_64.zip",
+      "hash": "8a94938f736bdeacead47e58eb4c1c9123d19769073cb2f115a68f1aa9a037dc"
     }
   },
   "bin": "shimmy.exe",
