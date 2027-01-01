@@ -1,29 +1,29 @@
 class Shimmy < Formula
   desc "Local model inference server with the default Airframe engine"
   homepage "https://github.com/Michael-A-Kuykendall/shimmy"
-  version "2.7.1"
+  version "2.7.2"
   # Primary components; complete dependency terms are installed under share/shimmy.
   license all_of: ["Apache-2.0", "MIT"]
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.1/shimmy-macos-arm64.tar.gz"
-    sha256 "2c14a408189967a11abfbfa29be75710bf00350233d7b3ba5dfd0303f5d90de2"
+    url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.2/shimmy-macos-arm64.tar.gz"
+    sha256 "8c8ad40e96f432e96b841ddcc1ba0ab43fdff2e79f5dd80e8bf579a95e8d493c"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.1/shimmy-linux-x86_64.tar.gz"
-      sha256 "7b43e847e8887dff21208869129cf3731a175437397ba533a4992b03314108b8"
+      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.2/shimmy-linux-x86_64.tar.gz"
+      sha256 "f3ef86ba44ec812e80e29c1de6a4005e62a330516dd2223a9f6322ff96abd320"
     end
     on_arm do
-      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.1/shimmy-linux-arm64.tar.gz"
-      sha256 "4cb6d9acf706fc98b420fc10e40b332b3c81c4152ec263752be458e5e5aba334"
+      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.2/shimmy-linux-arm64.tar.gz"
+      sha256 "b03d3ea8a556f47bc9c40addb0a9b7e6fced92679b3c565b2886404bca3bb125"
     end
   end
 
   def install
-    odie "Shimmy 2.7.1 has no macOS Intel binary." if OS.mac? && Hardware::CPU.intel?
+    odie "Shimmy 2.7.2 has no macOS Intel binary." if OS.mac? && Hardware::CPU.intel?
     bin.install "shimmy"
     (share/"shimmy").install "LICENSES", "THIRD-PARTY-NOTICES.md", "DISTRIBUTION-LICENSE.txt", "native-manifest.json"
   end
@@ -39,7 +39,7 @@ class Shimmy < Formula
   end
 
   test do
-    assert_match "2.7.1", shell_output("#{bin}/shimmy --version")
+    assert_match "2.7.2", shell_output("#{bin}/shimmy --version")
     assert_match "serve", shell_output("#{bin}/shimmy --help")
     assert_path_exists share/"shimmy/LICENSES/libfse-0.1.4/LICENSE-GRANT-0.1.4.md"
     assert_path_exists share/"shimmy/THIRD-PARTY-NOTICES.md"
