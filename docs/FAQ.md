@@ -16,7 +16,7 @@ removed engines.
 **Can I enable INT4 for lower memory?** It is outside the validated contract and
 rejected. Use F32 KV/reference kernels; no compression or quality promise is made.
 
-**How do I install 2.7.1?** Follow the [download guide](BINARY_INSTALL.md) or run `cargo install shimmy --version 2.7.1 --locked`. The [container image](../README-DOCKER.md) is currently 2.6.6.
+**How do I install 2.7.1?** Follow the [download guide](BINARY_INSTALL.md) or run `cargo install shimmy --version 2.7.1 --locked`. See the [Docker guide](../README-DOCKER.md) for the current image tag.
 See [quickstart](quickstart.md).
 
 **Why does first use take longer?** Lazy loading and initial GPU work happen
