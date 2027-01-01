@@ -49,21 +49,42 @@ jobs:
           test "$SOURCE_REF" = "$GITHUB_REF_NAME"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           [[ "$SOURCE_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.target }}
-      - name: Test default and fast
+      - name: Build and verify Linux on pinned Bookworm
+        if: runner.os == 'Linux'
         shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          IMAGE: rust:1.101.0-bookworm@sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19
         run: |
-          cargo test --locked --target ${{ matrix.target }} -- --test-threads=1
-          cargo test --locked --target ${{ matrix.target }} --no-default-features --features fast -- --test-threads=1
-      - name: Build default release
-        run: cargo build --release --locked --target ${{ matrix.target }}
-      - name: Verify CLI startup
+          set -euo pipefail
+          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src \
+            -e TARGET -e CARGO_BUILD_JOBS "$IMAGE" bash -euo pipefail -c '
+              rustc --version | grep -F "rustc 1.101.0 "
+              rustc -vV | grep -Fx "host: $TARGET"
+              bash .github/scripts/test_glibc_ceiling.sh
+              cargo test --locked --target "$TARGET" -- --test-threads=1
+              cargo test --locked --target "$TARGET" --no-default-features --features fast -- --test-threads=1
+              cargo build --release --locked --target "$TARGET"
+              binary="target/$TARGET/release/shimmy"
+              "$binary" --version
+              "$binary" --help > /dev/null
+              bash .github/scripts/check_glibc_ceiling.sh "$binary"
+            '
+      - name: Test and build Windows and macOS
+        if: runner.os != 'Linux'
         shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          BINARY: ${{ matrix.binary }}
         run: |
-          ./target/${{ matrix.target }}/release/${{ matrix.binary }} --version
-          ./target/${{ matrix.target }}/release/${{ matrix.binary }} --help > /dev/null
+          set -euo pipefail
+          rustup toolchain install 1.101.0 --profile minimal --target "$TARGET"
+          export RUSTUP_TOOLCHAIN=1.101.0
+          cargo test --locked --target "$TARGET" -- --test-threads=1
+          cargo test --locked --target "$TARGET" --no-default-features --features fast -- --test-threads=1
+          cargo build --release --locked --target "$TARGET"
+          "target/$TARGET/release/$BINARY" --version
+          "target/$TARGET/release/$BINARY" --help > /dev/null
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
