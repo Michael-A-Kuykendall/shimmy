@@ -32,4 +32,5 @@ See [quickstart](quickstart.md), [API](API.md), [configuration](CONFIGURATION.md
 
 - **HTTP 400** (`unsupported_response_format`) means the requested output format is unavailable. Omit `response_format` or send `{"type":"text"}`. Validate structured output in your client.
 - **HTTP 422** for an unsupported template names the construct. Use a [listed GGUF](SUPPORTED_MODELS.md) and a message history its template supports. For example, remove tool replies from Llama 3.2 3B history when the error names `tojson`.
+- When another application is using most of the GPU, a request can fail with HTTP 503 (`gpu_execution_failed`). The server stays up. Retry when the GPU is free.
 - Shimmy accepts `tools` but does not pass the list to the model. Tool calling is not implemented.

@@ -66,6 +66,8 @@ No universal determinism, startup, multi-GPU, memory or speed guarantee is made.
 
 On macOS and OpenGL backends, Airframe processes prompts in chunks of at most 64 tokens. `SHIMMY_PREFILL_CHUNK` sets the requested chunk size. Values above 64 are capped on these platforms.
 
+When another application is using most of the GPU, a request can fail with HTTP 503 (`gpu_execution_failed`). The server stays up. Retry when the GPU is free.
+
 ## Server contract
 
 Selected OpenAI-compatible endpoints provide model listing, JSON chat/text

@@ -30,6 +30,8 @@ Shimmy 2.6.7 / Airframe 0.4.6 在 **Apple M1（Virtual）、Apple Paravirtual Me
 
 在 macOS 上或使用 OpenGL 后端时，Airframe 将提示词分块处理，每块最多 64 个 token。`SHIMMY_PREFILL_CHUNK` 用于设置分块大小，在这些平台上超过 64 的值会被限制为 64。
 
+当其他应用占用大部分 GPU 资源时，请求可能会失败并返回 HTTP 503（`gpu_execution_failed`）。服务器仍在运行。请在 GPU 空闲后重试。
+
 ## HTTP、安全与操作语义
 
 已验证接口包括限定范围内的模型列表、JSON 聊天/文本补全以及**仅聊天**的 SSE。聊天默认返回 JSON；文本流式响应不受支持。token 用量、停止原因和错误处理按[API 规范](../API.md)及[兼容性说明](../OPENAI_COMPAT.md)执行。
