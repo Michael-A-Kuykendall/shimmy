@@ -30,7 +30,7 @@ class Shimmy < Formula
 
   def caveats
     <<~EOS
-      Linux ARM64 requires glibc 2.39 or newer.
+      The 2.7.1 Linux binaries require glibc 2.34 or newer. The 2.7.0 Linux ARM64 binary required glibc 2.39.
       Component and third-party licenses, including the additional Apache-2.0
       grant for libfse 0.1.4, are installed under #{share}/shimmy.
       Native CLI validation is not Metal/M4, DGX or general GPU certification.

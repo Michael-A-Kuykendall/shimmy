@@ -1,4 +1,4 @@
-# Troubleshooting — Shimmy 2.7.0
+# Troubleshooting — Shimmy 2.7.1
 
 Start with the installed version, exact model SHA-256, command, backend/adapter,
 context/chunk/precision and sanitized error. Never publish keys, prompt data or
@@ -8,7 +8,7 @@ On macOS and OpenGL backends, Airframe processes prompts in chunks of at most 64
 
 | Symptom | Check |
 |---|---|
-| Missing executable | cargo install shimmy --version 2.7.0 --locked; inspect PATH |
+| Missing executable | cargo install shimmy --version 2.7.1 --locked; inspect PATH |
 | Unknown model | GET /v1/models or shimmy list; use the exact registered ID |
 | Invalid command | Commands include serve/list/discover/probe/bench/generate/gpu-info/init; generate needs positional NAME |
 | Bind rejected | Non-loopback requires SHIMMY_API_KEY; explicit --bind controls listener |
@@ -28,7 +28,7 @@ Metal/native GPU failures need real-platform evidence, not Docker emulation.
 See [quickstart](quickstart.md), [API](API.md), [configuration](CONFIGURATION.md),
 [fixture matrix](SUPPORTED_MODELS.md) and [security reporting](../SECURITY.md).
 
-## Chat requests in 2.7.0
+## Chat requests in 2.7.1
 
 - **HTTP 400** (`unsupported_response_format`) means the requested output format is unavailable. Omit `response_format` or send `{"type":"text"}`. Validate structured output in your client.
 - **HTTP 422** for an unsupported template names the construct. Use a [listed GGUF](SUPPORTED_MODELS.md) and a message history its template supports. For example, remove tool replies from Llama 3.2 3B history when the error names `tojson`.

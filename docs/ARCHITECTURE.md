@@ -1,4 +1,4 @@
-# Architecture — Shimmy 2.7.0 / Airframe 0.4.7
+# Architecture — Shimmy 2.7.1 / Airframe 0.4.7
 
 Shimmy owns discovery, CLI/HTTP protocols, access policy, prompt preparation and
 engine integration. Airframe owns validated dense descriptors and per-layer

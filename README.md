@@ -20,7 +20,7 @@
 
 </div>
 
-## Shimmy 2.7.0
+## Shimmy 2.7.1
 
 Shimmy is a local GGUF inference server and CLI. This version uses **Airframe 0.4.7** and **shimmyjinja 0.6.0**. It fixes Qwen3 chat rendering. Unsupported response formats return HTTP 400. Unsupported template constructs return HTTP 422 with the construct name. The server accepts tool lists without passing them to the model. Tool calling is not implemented. See [release notes](CHANGELOG.md) and [client guidance](docs/API.md).
 
@@ -33,7 +33,7 @@ See [native downloads and checksum instructions](docs/BINARY_INSTALL.md).
 Install the versioned crate with a Rust toolchain:
 
 ```bash
-cargo install shimmy --version 2.7.0 --locked
+cargo install shimmy --version 2.7.1 --locked
 shimmy --version
 shimmy --ctx 512 --kv-quant f32 serve --model-path /path/to/model.gguf --bind 127.0.0.1:11435
 ```
@@ -92,7 +92,7 @@ before readiness without eliminating it or guaranteeing stability.
 - [Security](SECURITY.md), [release process](RELEASE_PROCESS.md) and [release gates](RELEASE_GATES_CHECKLIST.md)
 - [Developer guide](DEVELOPERS.md), [contribution policy](CONTRIBUTING.md) and [roadmap](ROADMAP.md)
 
-**Wiki notice:** The separate [GitHub Wiki](https://github.com/Michael-A-Kuykendall/shimmy/wiki) contains historical pre-2.6.7 instructions. For current installation, supported models, security policy and feature availability, use the maintained documents linked above; old llama.cpp/MLX/MoE commands and family-wide GPU claims fall outside the 2.7.0 support contract.
+**Wiki notice:** The separate [GitHub Wiki](https://github.com/Michael-A-Kuykendall/shimmy/wiki) contains historical pre-2.6.7 instructions. For current installation, supported models, security policy and feature availability, use the maintained documents linked above; old llama.cpp/MLX/MoE commands and family-wide GPU claims fall outside the 2.7.1 support contract.
 
 Shimmy source is Apache-2.0. Airframe runtime and Observe are MIT; ShimmyTok is dual-licensed. libfse 0.1.4 is covered by the [additional Apache-2.0 grant](https://github.com/Michael-A-Kuykendall/airframe/blob/8efb1e7a830b0822cfc5ac1b121e149948d5ffe3/crates/libfse/LICENSE-GRANT-0.1.4.md), permitting commercial use without separate permission. Preserve applicable component, dependency and model terms; see [stack licensing](LICENSING.md).
 

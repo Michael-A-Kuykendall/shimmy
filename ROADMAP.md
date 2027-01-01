@@ -8,7 +8,7 @@
 
 ## Next release
 
-Support for model files up to 8 GiB and protection against stalled requests have been built and smoke-tested. Neither feature ships in 2.7.0.
+Support for model files up to 8 GiB and protection against stalled requests have been built and smoke-tested. Neither feature ships in 2.7.1.
 
 ## Later work
 

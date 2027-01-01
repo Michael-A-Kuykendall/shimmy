@@ -1,4 +1,4 @@
-# OpenAI compatibility — Shimmy 2.7.0
+# OpenAI compatibility — Shimmy 2.7.1
 
 This is a selected protocol surface. It is not a promise of all OpenAI SDK,
 endpoint, tool, image, audio or structured-output features.
@@ -30,7 +30,7 @@ prepared IDs. The model must have an admitted template/tokenizer contract.
 See [API](API.md), [integration](INTEGRATION.md),
 [chat templates](CHAT_TEMPLATES.md) and [fixture matrix](SUPPORTED_MODELS.md).
 
-## Chat requests in 2.7.0
+## Chat requests in 2.7.1
 
 - **HTTP 400** (`unsupported_response_format`) means the requested output format is unavailable. Omit `response_format` or send `{"type":"text"}`. Validate structured output in your client.
 - **HTTP 422** for an unsupported template names the construct. Use a [listed GGUF](SUPPORTED_MODELS.md) and a message history its template supports. For example, remove tool replies from Llama 3.2 3B history when the error names `tojson`.

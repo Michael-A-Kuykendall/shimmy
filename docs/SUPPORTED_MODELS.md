@@ -1,4 +1,4 @@
-# Supported models — Shimmy 2.7.0 / Airframe 0.4.7
+# Supported models — Shimmy 2.7.1 / Airframe 0.4.7
 
 A model is supported only if the engine admits it and its chat template produces the same token IDs as the reference renderer, token for token. The listed-template tests cover 15 cases across three models, six per Qwen3 model and three for Llama 3.2 3B.
 

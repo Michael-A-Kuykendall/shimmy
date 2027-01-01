@@ -1,13 +1,13 @@
-# Quickstart — Shimmy 2.7.0
+# Quickstart — Shimmy 2.7.1
 
 For native archives see [installation and checksum verification](BINARY_INSTALL.md).
 
 ## Install the coordinated crate
 
-Install Shimmy 2.7.0 from crates.io:
+Install Shimmy 2.7.1 from crates.io:
 
 ```bash
-cargo install shimmy --version 2.7.0 --locked
+cargo install shimmy --version 2.7.1 --locked
 shimmy --version
 ```
 

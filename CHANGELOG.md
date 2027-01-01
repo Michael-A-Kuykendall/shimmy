@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.7.1] — 2027-01-01
+
+### Fixed
+
+- The Linux ARM64 binary runs again on glibc 2.34 and newer.
+
+### Internal
+
+- Linux release builds use Rust 1.101.0 in a pinned Debian 12 image and check the maximum glibc version required before upload.
+- The engine, template renderer and API are unchanged from 2.7.0.
+
 ## [2.7.0] — 2026-12-31
 
 The separately published container image remains at 2.6.6.

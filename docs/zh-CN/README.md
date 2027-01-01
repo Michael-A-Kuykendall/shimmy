@@ -2,7 +2,7 @@
 
 **语言：** [English](../../README.md) · **简体中文** · [繁體中文](../zh-TW/README.md)
 
-**Shimmy 2.7.0 · Airframe 0.4.7 · shimmyjinja 0.6.0**
+**Shimmy 2.7.1 · Airframe 0.4.7 · shimmyjinja 0.6.0**
 
 Shimmy 是本地 GGUF 推理服务器及命令行程序，由 **Airframe 0.4.7** 提供 Rust/WGSL GPU 推理引擎。只实现经过明确限定的 OpenAI 兼容接口，并非完整 OpenAI API 替代品。
 
@@ -13,7 +13,7 @@ Shimmy 是本地 GGUF 推理服务器及命令行程序，由 **Airframe 0.4.7**
 使用具备 Rust 工具链和 GPU 驱动的系统：
 
 ```bash
-cargo install shimmy --version 2.7.0 --locked
+cargo install shimmy --version 2.7.1 --locked
 shimmy --version
 shimmy --ctx 512 --kv-quant f32 serve --model-path /path/to/model.gguf --bind 127.0.0.1:11435
 ```

@@ -1,4 +1,4 @@
-# Verification methodology — Shimmy 2.7.0
+# Verification methodology — Shimmy 2.7.1
 
 Certification is scoped to immutable model/source/reference/configuration
 identities, not a count of supported families.

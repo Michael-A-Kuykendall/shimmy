@@ -1,4 +1,4 @@
-# Chat templates — Shimmy 2.7.0
+# Chat templates — Shimmy 2.7.1
 
 A template converts ordered messages into model input before tokenization.
 Correct role/control markers, special-token handling and BOS/EOS policies are
@@ -21,7 +21,7 @@ the tokenizer/special-token contract. See
 [exact fixture/mode matrix](SUPPORTED_MODELS.md). Template parsing alone does
 not certify the inference graph.
 
-## Chat requests in 2.7.0
+## Chat requests in 2.7.1
 
 - **HTTP 400** (`unsupported_response_format`) means the requested output format is unavailable. Omit `response_format` or send `{"type":"text"}`. Validate structured output in your client.
 - **HTTP 422** for an unsupported template names the construct. Use a [listed GGUF](SUPPORTED_MODELS.md) and a message history its template supports. For example, remove tool replies from Llama 3.2 3B history when the error names `tojson`.
