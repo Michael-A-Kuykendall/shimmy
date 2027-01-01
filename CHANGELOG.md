@@ -2,6 +2,8 @@
 
 ## [2.7.0] — 2026-12-31
 
+The separately published container image remains at 2.6.6.
+
 ### Fixed
 
 - On OpenGL, prompts are processed in chunks of at most 64 tokens to reduce GPU timeouts, as on macOS. A failed GPU embedding read now returns an error and a late callback can finish safely.
