@@ -1,6 +1,27 @@
 # Changelog
 
-## [Unreleased]
+## [2.7.0] — 2026-12-31
+
+### Fixed
+
+- On OpenGL, prompts are processed in chunks of at most 64 tokens to reduce GPU timeouts, as on macOS. A failed GPU embedding read now returns an error and a late callback can finish safely.
+- Qwen3 1.7B now renders ordinary chats and multi-turn history. Qwen3 templates can read history in reverse and remove earlier thinking blocks.
+
+### Changed behaviour
+
+- Chat requests with an unsupported `response_format` return HTTP 400. Omit the field or use `{"type":"text"}`.
+- Templates that use an unimplemented construct return HTTP 422 naming it. This prevents an incorrectly rendered prompt.
+- Shimmy accepts a `tools` list but does not pass it to the model. Tool calling is not implemented.
+- Qwen3 0.6B now accepts a lone tool reply without an indexing error.
+- Qwen3 1.7B now answers ordinary chat requests that include a tools list. The model does not receive the list.
+- Qwen3 1.7B now accepts tool replies in the conversation history.
+- Llama 3.2 3B now returns HTTP 422 for tool replies because its template needs the unsupported `tojson` filter.
+
+### Internal
+
+- Updated shimmyjinja from 0.5.0 to 0.6.0. Updated Airframe from 0.4.6 to 0.4.7. ShimmyTok 0.8.5, libfse 0.1.4 and airframe-observe 0.1.4 are unchanged.
+- Added token comparisons with a reference renderer for the three listed models and tests for tool history and response formats.
+- Extended smoke coverage for the optional no-thinking prompt, tested timeout cleanup and checked container startup with the licensed release bundle.
 
 ## [2.6.7] — 2026-11-12 — Apple M1 Metal correctness
 

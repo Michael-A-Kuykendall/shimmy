@@ -1,4 +1,4 @@
-# GPU pipeline — Airframe 0.4.6 in Shimmy 2.6.7
+# GPU pipeline — Airframe 0.4.7 in Shimmy 2.7.0
 
 The dense engine executes metadata-validated per-layer operations through WGSL
 and wgpu: normalization, projections, Q/K normalization and RoPE, attention,

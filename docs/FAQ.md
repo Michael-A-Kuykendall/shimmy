@@ -1,4 +1,4 @@
-# FAQ — Shimmy 2.6.7
+# FAQ — Shimmy 2.7.0
 
 **Which models work?** Only the exact executed dense fixtures and modes in
 [SUPPORTED_MODELS](SUPPORTED_MODELS.md) have the recorded numerical evidence.
@@ -16,7 +16,7 @@ removed engines.
 **Can I enable INT4 for lower memory?** It is outside the validated contract and
 rejected. Use F32 KV/reference kernels; no compression or quality promise is made.
 
-**Does 2.6.7 have native downloads, Docker, Homebrew and Scoop?** Yes. Use the [versioned download guide](BINARY_INSTALL.md) and [GHCR instructions](../README-DOCKER.md). GHCR `latest` and npm are unchanged.
+**How do I install 2.7.0?** See the [download guide](BINARY_INSTALL.md) and [GHCR instructions](../README-DOCKER.md). Check the exact version before use.
 See [quickstart](quickstart.md).
 
 **Why does first use take longer?** Lazy loading and initial GPU work happen
@@ -31,3 +31,9 @@ JSON. Text-completion streaming rejects. See [API](API.md).
 
 **Can I submit a PR?** The project is open source, not open contribution.
 Email first for co-maintainer approval; see [CONTRIBUTING](../CONTRIBUTING.md).
+
+## Chat requests in 2.7.0
+
+- **HTTP 400** (`unsupported_response_format`) means the requested output format is unavailable. Omit `response_format` or send `{"type":"text"}`. Validate structured output in your client.
+- **HTTP 422** for an unsupported template names the construct. Use a [listed GGUF](SUPPORTED_MODELS.md) and a message history its template supports. For example, remove tool replies from Llama 3.2 3B history when the error names `tojson`.
+- Shimmy accepts `tools` but does not pass the list to the model. Tool calling is not implemented.

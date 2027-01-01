@@ -3,6 +3,7 @@
 
 python3 scripts/smoke_text.py --binary target/release/shimmy --model ~/models/tinyllama-1.1b-chat-v1.0.Q4_0.gguf
 Use --expected Paris --prompt 'What is the capital of France? Answer briefly.'
+python3 scripts/smoke_text.py --binary target/debug/shimmy --model ~/models/Qwen3-0.6B-Q4_K_M.gguf --expected Paris --prompt 'What is the capital of France? Answer briefly. /no_think'
 GPU driver/environment configuration is inherited from the caller.
 """
 import argparse
@@ -107,6 +108,8 @@ def run(args):
                     assert 0 < usage["completion_tokens"] <= args.max_tokens, usage
                     assert usage["total_tokens"] == usage["prompt_tokens"] + usage["completion_tokens"], usage
                     assert text.strip(), f"{label}: empty output"
+                    if args.prompt == "What is the capital of France? Answer briefly. /no_think":
+                        assert "</think>" not in text, f"{label}: {text!r}"
                     if args.expected:
                         assert args.expected.casefold() in text.casefold(), f"{label}: {text!r}"
                     print(f"PASS {label}: {text!r}", flush=True)

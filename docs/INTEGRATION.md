@@ -1,4 +1,4 @@
-# Integration — Shimmy 2.6.7
+# Integration — Shimmy 2.7.0
 
 Start the [authenticated or loopback server](quickstart.md), query /v1/models,
 and use an actual returned model ID. Configure an OpenAI-compatible client's

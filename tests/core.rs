@@ -554,6 +554,7 @@ fn test_system_message_handling() {
         frequency_penalty: None,
         presence_penalty: None,
         stream_options: None,
+        response_format: None,
     };
     assert_eq!(req.messages.len(), 2);
     assert_eq!(req.messages[0].role, "system");
@@ -578,6 +579,7 @@ fn test_streaming_request_processing() {
         frequency_penalty: None,
         presence_penalty: None,
         stream_options: None,
+        response_format: None,
     };
     assert_eq!(req.stream, Some(true));
     assert_eq!(req.temperature, Some(0.3));
@@ -599,6 +601,7 @@ fn test_generation_options_parsing() {
         frequency_penalty: None,
         presence_penalty: None,
         stream_options: None,
+        response_format: None,
     };
     assert_eq!(req.stream, Some(true));
     assert_eq!(req.temperature, Some(0.8));
@@ -619,6 +622,7 @@ fn test_generation_options_parsing() {
         frequency_penalty: None,
         presence_penalty: None,
         stream_options: None,
+        response_format: None,
     };
     assert!(minimal.stream.is_none());
     assert!(minimal.temperature.is_none());

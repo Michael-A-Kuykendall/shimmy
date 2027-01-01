@@ -1,6 +1,6 @@
 [package]
 name = "shimmy"
-version = "2.6.7"
+version = "2.7.0"
 edition = "2021"
 license = "Apache-2.0"
 autobins = false
@@ -61,7 +61,7 @@ regex = "1"
 safetensors = "0.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-shimmyjinja = { version = "0.5.0" }
+shimmyjinja = { version = "0.6.0" }
 sys-info = "0.9"
 sysinfo = "0.30"
 tempfile = "3"
@@ -77,7 +77,7 @@ dirs = "5.0"
 reqwest = { version = "0.12", features = ["json", "rustls-tls", "stream"], default-features = false }
 
 # Airframe native GPU inference — public crate on crates.io
-airframe = { version = "0.4.6", optional = true, features = ["isf"] }
+airframe = { version = "0.4.7", optional = true, features = ["isf"] }
 
 [dev-dependencies]
 tokio-tungstenite = "0.20"

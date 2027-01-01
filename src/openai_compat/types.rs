@@ -81,6 +81,9 @@ pub struct StreamOptions {
 #[derive(Debug, Deserialize)]
 pub struct ChatCompletionRequest {
     pub model: String,
+    /// Only the default text format is currently supported.
+    #[serde(default)]
+    pub response_format: Option<serde_json::Value>,
     pub messages: Vec<OAIMessage>,
     #[serde(default)]
     pub stream: Option<bool>,

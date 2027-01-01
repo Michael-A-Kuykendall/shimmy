@@ -114,6 +114,23 @@ pub async fn chat_completions(
 ) -> impl IntoResponse {
     use axum::http::StatusCode;
 
+    if let Some(format) = &req.response_format {
+        if format.get("type").and_then(serde_json::Value::as_str) != Some("text") {
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(serde_json::json!({
+                    "error": {
+                        "message": "Only response_format of type 'text' is supported",
+                        "type": "invalid_request_error",
+                        "param": "response_format",
+                        "code": "unsupported_response_format"
+                    }
+                })),
+            )
+                .into_response();
+        }
+    }
+
     // Input validation
     if req.messages.is_empty() {
         return (
@@ -613,10 +630,100 @@ pub async fn completions(
 mod tests {
     use super::*;
     use crate::engine::adapter::InferenceEngineAdapter;
+    use crate::engine::{GenOptions, InferenceEngine, LoadedModel, ModelSpec};
+    #[derive(Clone)]
+    struct FormatEngine(Arc<std::sync::atomic::AtomicUsize>);
+
+    #[async_trait::async_trait]
+    impl InferenceEngine for FormatEngine {
+        async fn load(&self, _: &ModelSpec) -> anyhow::Result<Box<dyn LoadedModel>> {
+            Ok(Box::new(self.clone()))
+        }
+    }
+
+    #[async_trait::async_trait]
+    impl LoadedModel for FormatEngine {
+        async fn generate(
+            &self,
+            _: &str,
+            _: GenOptions,
+            mut on_token: Option<Box<dyn FnMut(String) + Send>>,
+        ) -> anyhow::Result<String> {
+            self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            if let Some(callback) = on_token.as_mut() {
+                callback("ok".into());
+            }
+            Ok("ok".into())
+        }
+    }
     use crate::model_registry::Registry;
     use crate::AppState;
     use axum::{extract::State, Json};
     use std::sync::Arc;
+
+    #[tokio::test]
+    async fn response_format_contract() {
+        use crate::model_registry::ModelEntry;
+        use serde_json::json;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+
+        let calls = Arc::new(AtomicUsize::new(0));
+        let mut registry = Registry::default();
+        registry.register(ModelEntry {
+            name: "test-chat".into(),
+            base_path: "unused.gguf".into(),
+            lora_path: None,
+            template: Some("llama3".into()),
+            ctx_len: Some(512),
+            n_threads: None,
+        });
+        let state = Arc::new(AppState::new(
+            Box::new(FormatEngine(calls.clone())),
+            registry,
+        ));
+        for (kind, stream, accepted) in [
+            (None, false, true),
+            (Some("text"), false, true),
+            (Some("json_schema"), false, false),
+            (Some("json_object"), false, false),
+            (Some("json_schema"), true, false),
+            (Some("unknown"), true, false),
+        ] {
+            let mut body = json!({
+                "model": "test-chat",
+                "messages": [{"role": "user", "content": "hello"}],
+                "stream": stream,
+                "max_tokens": 1
+            });
+            if let Some(kind) = kind {
+                body["response_format"] = json!({"type": kind});
+            }
+            let before = calls.load(Ordering::SeqCst);
+            let req = serde_json::from_value(body).unwrap();
+            let response = chat_completions(State(state.clone()), Json(req))
+                .await
+                .into_response();
+            assert_eq!(
+                response.status().as_u16(),
+                if accepted { 200 } else { 400 },
+                "{kind:?}, stream={stream}"
+            );
+            let bytes = axum::body::to_bytes(response.into_body(), 65536)
+                .await
+                .unwrap();
+            let reply: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+            assert_eq!(calls.load(Ordering::SeqCst), before + usize::from(accepted));
+            if accepted {
+                assert_eq!(reply["choices"][0]["message"]["content"], "ok");
+            } else {
+                let error = &reply["error"];
+                assert_eq!(error["type"], "invalid_request_error");
+                assert_eq!(error["param"], "response_format");
+                assert_eq!(error["code"], "unsupported_response_format");
+                assert!(!error["message"].as_str().unwrap().is_empty());
+            }
+        }
+    }
 
     #[tokio::test]
     async fn test_chat_completions_handler_execution() {
@@ -635,6 +742,7 @@ mod tests {
             frequency_penalty: None,
             presence_penalty: None,
             stream_options: None,
+            response_format: None,
         };
 
         // Exercise handler code path (will gracefully fail due to no model)
@@ -715,6 +823,7 @@ mod tests {
             frequency_penalty: None,
             presence_penalty: None,
             stream_options: None,
+            response_format: None,
         };
 
         let _response = chat_completions(State(state), Json(request)).await;
@@ -756,6 +865,7 @@ mod tests {
             frequency_penalty: None,
             presence_penalty: None,
             stream_options: None,
+            response_format: None,
         };
 
         // Exercise streaming path (lines 132-213)
@@ -801,6 +911,7 @@ mod tests {
             frequency_penalty: None,
             presence_penalty: None,
             stream_options: None,
+            response_format: None,
         };
 
         // Exercise non-streaming path (lines 214-244)
@@ -1134,6 +1245,7 @@ mod tests {
             frequency_penalty: None,
             presence_penalty: None,
             stream_options: None,
+            response_format: None,
         };
 
         // Skip actual model loading in tests - models don't exist
@@ -1154,6 +1266,7 @@ mod tests {
             frequency_penalty: None,
             presence_penalty: None,
             stream_options: None,
+            response_format: None,
         };
 
         // Skip actual model loading in tests - models don't exist
@@ -1218,6 +1331,7 @@ mod tests {
             frequency_penalty: None,
             presence_penalty: None,
             stream_options: None,
+            response_format: None,
         };
 
         let _response = chat_completions(State(state), Json(invalid_request)).await;

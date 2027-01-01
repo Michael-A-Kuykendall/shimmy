@@ -58,8 +58,6 @@ jobs:
     - uses: actions/checkout@v4
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
-    - name: Build Docker image
-      run: docker build -f deploy/Dockerfile -t shimmy:ci-test .
-    - name: Verify binary exists in image
-      run: docker run --rm shimmy:ci-test shimmy --version
+    - name: Build licensed amd64 image and verify the entrypoint
+      run: bash .github/scripts/check_container_build.sh
 

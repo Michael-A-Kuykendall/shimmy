@@ -1,4 +1,4 @@
-# Configuration — Shimmy 2.6.7
+# Configuration — Shimmy 2.7.0
 
 ## HTTP access policy
 

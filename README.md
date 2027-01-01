@@ -20,34 +20,34 @@
 
 </div>
 
-## Shimmy 2.6.7 — released November 12, 2026
+## Shimmy 2.7.0
 
-Shimmy 2.6.7 is published and uses **Airframe 0.4.6**. This release includes the certified Apple M1 (Virtual) Metal corrections, while physical M4, Qwen3.5 and other unexecuted hardware/models remain **NOT_RUN or unsupported**. See [release notes](CHANGELOG.md), [certification](docs/CERTIFICATION.md) and [verified native downloads](docs/BINARY_INSTALL.md).
-
-Shimmy is a local GGUF inference server and CLI. The previous **Shimmy 2.6.6 / Airframe 0.4.5** release remains available as historical artifacts, not the recommended current installation.
+Shimmy is a local GGUF inference server and CLI. This version uses **Airframe 0.4.7** and **shimmyjinja 0.6.0**. It fixes Qwen3 chat rendering. Unsupported response formats return HTTP 400. Unsupported template constructs return HTTP 422 with the construct name. The server accepts tool lists without passing them to the model. Tool calling is not implemented. See [release notes](CHANGELOG.md) and [client guidance](docs/API.md).
 
 **Default dependency licensing:** Shimmy → Airframe → libfse. Shimmy is Apache-2.0; Airframe and airframe-observe are MIT; ShimmyTok is MIT OR Apache-2.0. The [libfse 0.1.4 additional Apache-2.0 grant](https://github.com/Michael-A-Kuykendall/airframe/blob/8efb1e7a830b0822cfc5ac1b121e149948d5ffe3/crates/libfse/LICENSE-GRANT-0.1.4.md) permits commercial use, modification, redistribution and incorporation into products without separate commercial permission. The original crates.io archive and metadata remain unchanged. Preserve component and third-party notices; see [stack licensing](LICENSING.md).
 
 ## Install and run
 
-Verified [native 2.6.7 archives and checksum instructions](docs/BINARY_INSTALL.md) are available separately from crates.io, including the Windows executable and complete licensing bundles.
+See [native downloads and checksum instructions](docs/BINARY_INSTALL.md).
 
 Install the versioned crate with a Rust toolchain:
 
 ```bash
-cargo install shimmy --version 2.6.7 --locked
+cargo install shimmy --version 2.7.0 --locked
 shimmy --version
 shimmy --ctx 512 --kv-quant f32 serve --model-path /path/to/model.gguf --bind 127.0.0.1:11435
 ```
 
 Use a verified admitted fixture in place of the path. A working Rust toolchain
 and GPU driver are required. The fast profile does not provide inference.
-The separately verified [native downloads, Homebrew and Scoop installers](docs/BINARY_INSTALL.md) and [versioned GHCR image](README-DOCKER.md) are available for **2.6.7**. A crates.io upload does not create those channels automatically. Docker latest is unchanged; npm is not included. Verify the exact installed version.
+For containers, use the [versioned image](README-DOCKER.md). Verify the installed version.
 
 See [quickstart](docs/quickstart.md) for model hashes, listing, requests and
 network access. Simplified and Traditional Chinese guides are linked above; English remains the authoritative technical contract.
 
 ## Correctness and support
+
+A model is supported only if the engine admits it and its chat template produces the same token IDs as the reference renderer, token for token. The listed-template tests cover 15 cases across three models, six per Qwen3 model and three for Llama 3.2 3B.
 
 The [exact fixture matrix](docs/SUPPORTED_MODELS.md) covers selected
 Qwen3-0.6B/Qwen3-1.7B and Llama 3.2 3B Q4_K_M cases, with independent FP32 full
@@ -59,8 +59,12 @@ tokenizers or quantization is not certification. Gemma2, MoE, MLA, recurrent,
 state-space and multimodal executors are not enabled.
 INT4/TurboShimmy and experimental kernels remain excluded and rejected.
 
-**Released Shimmy 2.6.7 / Airframe 0.4.6:** the qualified Apple M1 (Virtual) / Apple Paravirtual Metal / macOS 15.8.2 path passed **198/198** full-logit comparisons and integrated HTTP/state gates with frozen FP32 tolerances. This correction is included in the released Airframe 0.4.6 engine. See [certification and exact model scope](docs/CERTIFICATION.md) and the [release evidence](docs/releases/apple-metal-m1-2026-11.md). Previous NVIDIA/WSL Vulkan numerical checks remain separate platform evidence. **Physical M4 and Qwen3.5-9B on M4 remain NOT_RUN; Qwen3.5 execution is unsupported.** The historical intermittent 8K stall root cause, watchdog cleanup, WSL device destruction and active-generation device-loss investigations remain open. Untested platforms/models, extended-context Llama and experimental modes remain NOT_RUN.
+**Released Shimmy 2.6.7 / Airframe 0.4.6:** the qualified Apple M1 (Virtual) / Apple Paravirtual Metal / macOS 15.8.2 path passed **198/198** full-logit comparisons and integrated HTTP/state gates with frozen FP32 tolerances. This correction is included in the released Airframe 0.4.6 engine. See [certification and exact model scope](docs/CERTIFICATION.md) and the [release evidence](docs/releases/apple-metal-m1-2026-11.md). Earlier NVIDIA RTX 4070 Laptop tests under WSL did not record the backend. Current builds on that machine report OpenGL over D3D12. **Physical M4 and Qwen3.5-9B on M4 remain NOT_RUN; Qwen3.5 execution is unsupported.** The historical intermittent 8K stall root cause, watchdog cleanup, WSL device destruction and active-generation device-loss investigations remain open. Untested platforms/models, extended-context Llama and experimental modes remain NOT_RUN.
 No universal determinism, startup, multi-GPU, memory or speed guarantee is made.
+
+## Known limitations
+
+On macOS and OpenGL backends, Airframe processes prompts in chunks of at most 64 tokens. `SHIMMY_PREFILL_CHUNK` sets the requested chunk size. Values above 64 are capped on these platforms.
 
 ## Server contract
 
@@ -86,7 +90,7 @@ before readiness without eliminating it or guaranteeing stability.
 - [Security](SECURITY.md), [release process](RELEASE_PROCESS.md) and [release gates](RELEASE_GATES_CHECKLIST.md)
 - [Developer guide](DEVELOPERS.md), [contribution policy](CONTRIBUTING.md) and [roadmap](ROADMAP.md)
 
-**Wiki notice:** The separate [GitHub Wiki](https://github.com/Michael-A-Kuykendall/shimmy/wiki) contains historical pre-2.6.7 instructions. For current installation, supported models, security policy and feature availability, use the maintained documents linked above; old llama.cpp/MLX/MoE commands and family-wide GPU claims are not the 2.6.7 support contract.
+**Wiki notice:** The separate [GitHub Wiki](https://github.com/Michael-A-Kuykendall/shimmy/wiki) contains historical pre-2.6.7 instructions. For current installation, supported models, security policy and feature availability, use the maintained documents linked above; old llama.cpp/MLX/MoE commands and family-wide GPU claims fall outside the 2.7.0 support contract.
 
 Shimmy source is Apache-2.0. Airframe runtime and Observe are MIT; ShimmyTok is dual-licensed. libfse 0.1.4 is covered by the [additional Apache-2.0 grant](https://github.com/Michael-A-Kuykendall/airframe/blob/8efb1e7a830b0822cfc5ac1b121e149948d5ffe3/crates/libfse/LICENSE-GRANT-0.1.4.md), permitting commercial use without separate permission. Preserve applicable component, dependency and model terms; see [stack licensing](LICENSING.md).
 

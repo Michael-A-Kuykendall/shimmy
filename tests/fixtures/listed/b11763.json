@@ -1,0 +1,627 @@
+{
+  "reference": "llama.cpp b11763 /apply-template + /tokenize with model specials. Explicit BOS once. UTC 26 Jul 2024. M4/M5 undefined for Llama. M6 requires structured tools.",
+  "cases": [
+    {
+      "model": "q06",
+      "cell": "M1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Be concise."
+        },
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        }
+      ],
+      "thinking": true,
+      "prompt": "<|im_start|>system\nBe concise.<|im_end|>\n<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\n",
+      "ids": [
+        151644,
+        8948,
+        198,
+        3430,
+        63594,
+        13,
+        151645,
+        198,
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ]
+    },
+    {
+      "model": "q06",
+      "cell": "M2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        }
+      ],
+      "thinking": true,
+      "prompt": "<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\n",
+      "ids": [
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ]
+    },
+    {
+      "model": "q06",
+      "cell": "M3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        },
+        {
+          "role": "assistant",
+          "content": "Paris."
+        },
+        {
+          "role": "user",
+          "content": "And Spain?"
+        }
+      ],
+      "thinking": true,
+      "prompt": "<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\nParis.<|im_end|>\n<|im_start|>user\nAnd Spain?<|im_end|>\n<|im_start|>assistant\n",
+      "ids": [
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198,
+        59604,
+        13,
+        151645,
+        198,
+        151644,
+        872,
+        198,
+        3036,
+        17689,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ]
+    },
+    {
+      "model": "q06",
+      "cell": "M4",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>Recall.\n</think>\n\nParis."
+        },
+        {
+          "role": "user",
+          "content": "And Spain?"
+        }
+      ],
+      "thinking": true,
+      "prompt": "<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\nParis.<|im_end|>\n<|im_start|>user\nAnd Spain?<|im_end|>\n<|im_start|>assistant\n",
+      "ids": [
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198,
+        59604,
+        13,
+        151645,
+        198,
+        151644,
+        872,
+        198,
+        3036,
+        17689,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ]
+    },
+    {
+      "model": "q06",
+      "cell": "M5on",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        }
+      ],
+      "thinking": true,
+      "prompt": "<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\n",
+      "ids": [
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ]
+    },
+    {
+      "model": "q06",
+      "cell": "M5off",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        }
+      ],
+      "thinking": false,
+      "prompt": "<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "ids": [
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198,
+        151667,
+        271,
+        151668,
+        271
+      ]
+    },
+    {
+      "model": "q17",
+      "cell": "M1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Be concise."
+        },
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        }
+      ],
+      "thinking": true,
+      "prompt": "<|im_start|>system\nBe concise.<|im_end|>\n<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\n",
+      "ids": [
+        151644,
+        8948,
+        198,
+        3430,
+        63594,
+        13,
+        151645,
+        198,
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ]
+    },
+    {
+      "model": "q17",
+      "cell": "M2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        }
+      ],
+      "thinking": true,
+      "prompt": "<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\n",
+      "ids": [
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ]
+    },
+    {
+      "model": "q17",
+      "cell": "M3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        },
+        {
+          "role": "assistant",
+          "content": "Paris."
+        },
+        {
+          "role": "user",
+          "content": "And Spain?"
+        }
+      ],
+      "thinking": true,
+      "prompt": "<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\nParis.<|im_end|>\n<|im_start|>user\nAnd Spain?<|im_end|>\n<|im_start|>assistant\n",
+      "ids": [
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198,
+        59604,
+        13,
+        151645,
+        198,
+        151644,
+        872,
+        198,
+        3036,
+        17689,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ]
+    },
+    {
+      "model": "q17",
+      "cell": "M4",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>Recall.\n</think>\n\nParis."
+        },
+        {
+          "role": "user",
+          "content": "And Spain?"
+        }
+      ],
+      "thinking": true,
+      "prompt": "<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\nParis.<|im_end|>\n<|im_start|>user\nAnd Spain?<|im_end|>\n<|im_start|>assistant\n",
+      "ids": [
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198,
+        59604,
+        13,
+        151645,
+        198,
+        151644,
+        872,
+        198,
+        3036,
+        17689,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ]
+    },
+    {
+      "model": "q17",
+      "cell": "M5on",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        }
+      ],
+      "thinking": true,
+      "prompt": "<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\n",
+      "ids": [
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ]
+    },
+    {
+      "model": "q17",
+      "cell": "M5off",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        }
+      ],
+      "thinking": false,
+      "prompt": "<|im_start|>user\nCapital of France?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "ids": [
+        151644,
+        872,
+        198,
+        63593,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198,
+        151667,
+        271,
+        151668,
+        271
+      ]
+    },
+    {
+      "model": "ll32",
+      "cell": "M1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Be concise."
+        },
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        }
+      ],
+      "prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\nBe concise.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCapital of France?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "ids": [
+        128000,
+        128006,
+        9125,
+        128007,
+        271,
+        38766,
+        1303,
+        33025,
+        2696,
+        25,
+        6790,
+        220,
+        2366,
+        18,
+        198,
+        15724,
+        2696,
+        25,
+        220,
+        1627,
+        10263,
+        220,
+        2366,
+        19,
+        271,
+        3513,
+        64694,
+        13,
+        128009,
+        128006,
+        882,
+        128007,
+        271,
+        64693,
+        315,
+        9822,
+        30,
+        128009,
+        128006,
+        78191,
+        128007,
+        271
+      ]
+    },
+    {
+      "model": "ll32",
+      "cell": "M2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        }
+      ],
+      "prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCapital of France?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "ids": [
+        128000,
+        128006,
+        9125,
+        128007,
+        271,
+        38766,
+        1303,
+        33025,
+        2696,
+        25,
+        6790,
+        220,
+        2366,
+        18,
+        198,
+        15724,
+        2696,
+        25,
+        220,
+        1627,
+        10263,
+        220,
+        2366,
+        19,
+        271,
+        128009,
+        128006,
+        882,
+        128007,
+        271,
+        64693,
+        315,
+        9822,
+        30,
+        128009,
+        128006,
+        78191,
+        128007,
+        271
+      ]
+    },
+    {
+      "model": "ll32",
+      "cell": "M3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of France?"
+        },
+        {
+          "role": "assistant",
+          "content": "Paris."
+        },
+        {
+          "role": "user",
+          "content": "And Spain?"
+        }
+      ],
+      "prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCapital of France?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nParis.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nAnd Spain?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "ids": [
+        128000,
+        128006,
+        9125,
+        128007,
+        271,
+        38766,
+        1303,
+        33025,
+        2696,
+        25,
+        6790,
+        220,
+        2366,
+        18,
+        198,
+        15724,
+        2696,
+        25,
+        220,
+        1627,
+        10263,
+        220,
+        2366,
+        19,
+        271,
+        128009,
+        128006,
+        882,
+        128007,
+        271,
+        64693,
+        315,
+        9822,
+        30,
+        128009,
+        128006,
+        78191,
+        128007,
+        271,
+        60704,
+        13,
+        128009,
+        128006,
+        882,
+        128007,
+        271,
+        3112,
+        18157,
+        30,
+        128009,
+        128006,
+        78191,
+        128007,
+        271
+      ]
+    }
+  ]
+}

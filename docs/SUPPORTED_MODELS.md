@@ -1,4 +1,6 @@
-# Supported models — Shimmy 2.6.7 / Airframe 0.4.6
+# Supported models — Shimmy 2.7.0 / Airframe 0.4.7
+
+A model is supported only if the engine admits it and its chat template produces the same token IDs as the reference renderer, token for token. The listed-template tests cover 15 cases across three models, six per Qwen3 model and three for Llama 3.2 3B.
 
 This release is scoped to the validated dense Llama and Qwen3 execution plans.
 Model discovery, structural admission and numerical certification are distinct.
@@ -21,7 +23,7 @@ These are bounded fixtures, not certification of every prompt, model revision or
 combination of settings. The 198 measured comparisons include repeated positions
 and modes; they are not 198 independent prompts.
 
-Executed reference environments include NVIDIA RTX 4070 Laptop through WSL Dozen/Vulkan and, separately, **Apple M1 (Virtual), Apple Paravirtual Metal GPU, macOS 15.8.2**, with FP32 reference comparisons, F32 KV and reference kernels. The Apple Metal 198/198 comparison record pertains to the **released 2.6.7 / 0.4.6 source**, not the prior 2.6.6 release. Neither proves physical M4, general native GPU correctness nor WSL driver stability. WSL device destruction and active-generation device-loss investigations remain open.
+Executed reference environments include NVIDIA RTX 4070 Laptop under WSL (backend of those runs not recorded, current builds on that machine report OpenGL over D3D12) and, separately, **Apple M1 (Virtual), Apple Paravirtual Metal GPU, macOS 15.8.2**, with FP32 reference comparisons, F32 KV and reference kernels. The Apple Metal 198/198 comparison record pertains to the **released 2.6.7 / 0.4.6 source**, not the prior 2.6.6 release. Neither proves physical M4, general native GPU correctness nor WSL driver stability. WSL device destruction and active-generation device-loss investigations remain open.
 
 Actual server coverage includes JSON/SSE, usage/finish reasons, state isolation,
 reset/cancellation, typed errors and recovery on selected Qwen3/Llama fixtures.

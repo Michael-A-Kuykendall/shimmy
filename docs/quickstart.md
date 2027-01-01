@@ -1,26 +1,23 @@
-# Quickstart — Shimmy 2.6.7
+# Quickstart — Shimmy 2.7.0
 
-## Verified native downloads
-
-The separately validated [2.6.7 native archive installation guide](BINARY_INSTALL.md) covers Linux x86-64/ARM64, Windows x86-64 and macOS ARM64, with exact checksums and retained component license materials. Native CLI tests and GPU model certification are different gates.
+For native archives see [installation and checksum verification](BINARY_INSTALL.md).
 
 ## Install the coordinated crate
 
-Install Shimmy 2.6.7 from crates.io:
+Install Shimmy 2.7.0 from crates.io:
 
 ```bash
-cargo install shimmy --version 2.6.7 --locked
+cargo install shimmy --version 2.7.0 --locked
 shimmy --version
 ```
 
-This compiles the default Airframe 0.4.6 engine and needs a Rust toolchain,
+This compiles the default Airframe 0.4.7 engine and needs a Rust toolchain,
 platform build prerequisites and a working wgpu driver. Transitive dependencies
 may also require a native compiler/linker; the application being Rust/WGSL does
 not guarantee a Rust-only dependency build. Do not disable default
 features to obtain inference: the fast profile is a non-inference test build.
 
-**Shimmy 2.6.7 is published on crates.io, GitHub Releases, GHCR, Homebrew and Scoop.** The `latest` container tag is intentionally unchanged and npm is not provided. Verify the explicit version and published checksums; those channels were independently verified after publication. Any further channel requires separate publication and
-verification. Verify the installed executable with shimmy --version.
+Check the installed executable with `shimmy --version`.
 
 ## Select and verify a model
 
