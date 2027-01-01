@@ -1,26 +1,26 @@
-# Docker — Shimmy container image (2.7.1)
+# Docker — Shimmy container image (2.7.2)
 
 The container image ships separately from the crate and binaries.
 
-Use the explicit `ghcr.io/michael-a-kuykendall/shimmy:2.7.1` tag. Verify the image digest against [release metadata](https://github.com/Michael-A-Kuykendall/shimmy/releases/tag/v2.7.1). Container startup checks do not certify GPU inference. Model loading is lazy: health alone does
+Use the explicit `ghcr.io/michael-a-kuykendall/shimmy:2.7.2` tag. Verify the image digest against [release metadata](https://github.com/Michael-A-Kuykendall/shimmy/releases/tag/v2.7.2). Container startup checks do not certify GPU inference. Model loading is lazy: health alone does
 not prove model residency or numerical correctness.
 
 ## Start a protected server
 
 ```bash
-docker pull ghcr.io/michael-a-kuykendall/shimmy:2.7.1
+docker pull ghcr.io/michael-a-kuykendall/shimmy:2.7.2
 export SHIMMY_API_KEY="$(openssl rand -hex 32)"
 docker run --rm --name shimmy \
   -p 127.0.0.1:11435:11435 \
   -e SHIMMY_API_KEY \
   -v /absolute/path/to/models:/app/models:ro \
-  ghcr.io/michael-a-kuykendall/shimmy:2.7.1
+  ghcr.io/michael-a-kuykendall/shimmy:2.7.2
 curl -f http://127.0.0.1:11435/health
 curl -f -H "Authorization: Bearer $SHIMMY_API_KEY" http://127.0.0.1:11435/v1/models
 ```
 
 The image entrypoint is `shimmy`; omit a redundant `shimmy` when overriding
-arguments. For example, `docker run --rm ghcr.io/michael-a-kuykendall/shimmy:2.7.1 --version`.
+arguments. For example, `docker run --rm ghcr.io/michael-a-kuykendall/shimmy:2.7.2 --version`.
 The default non-loopback listener requires `SHIMMY_API_KEY` (at least 16 printable
 ASCII characters, without spaces), even with a loopback host port mapping.
 Protect remote access with TLS. Never bake real credentials into an image.
@@ -35,7 +35,7 @@ GPU inference works without a compatible device/runtime.
 ```yaml
 services:
   shimmy:
-    image: ghcr.io/michael-a-kuykendall/shimmy:2.7.1
+    image: ghcr.io/michael-a-kuykendall/shimmy:2.7.2
     ports:
       - "127.0.0.1:11435:11435"
     environment:
@@ -61,8 +61,8 @@ To test a local image with the licensed release bundle, run the following comman
 
 ```bash
 python3 .github/scripts/container_distribution.py prepare --arch amd64 --context build-context
-docker build -f deploy/Dockerfile -t shimmy:2.7.1-local build-context
-python3 .github/scripts/container_distribution.py test --arch amd64 --image shimmy:2.7.1-local --model /absolute/path/to/Qwen3-0.6B-Q4_K_M.gguf --output container-result.json
+docker build -f deploy/Dockerfile -t shimmy:2.7.2-local build-context
+python3 .github/scripts/container_distribution.py test --arch amd64 --image shimmy:2.7.2-local --model /absolute/path/to/Qwen3-0.6B-Q4_K_M.gguf --output container-result.json
 ```
 
 Check the version directly instead of relying on `latest`.
