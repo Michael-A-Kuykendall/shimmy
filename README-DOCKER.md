@@ -1,6 +1,6 @@
 # Docker — Shimmy container image (2.6.6)
 
-The container image ships separately from the crate and binaries and is currently at 2.6.6. A 2.7.0 image will follow, and this page will be updated when it ships.
+The container image ships separately from the crate and binaries and is currently at 2.6.6. A 2.7.1 image will follow, and this page will be updated when it ships.
 
 Use the explicit `ghcr.io/michael-a-kuykendall/shimmy:2.6.6` tag. Verify the image digest against [release metadata](https://github.com/Michael-A-Kuykendall/shimmy/releases/tag/v2.6.6). Container startup checks do not certify GPU inference. Model loading is lazy: health alone does
 not prove model residency or numerical correctness.
