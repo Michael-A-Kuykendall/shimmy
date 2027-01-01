@@ -1,4 +1,4 @@
-# Context is a verified licensed v2.7.1 binary bundle, prepared by container_distribution.py.
+# Context is a verified licensed v2.7.2 binary bundle, prepared by container_distribution.py.
 FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl libvulkan1 mesa-vulkan-drivers \
     && rm -rf /var/lib/apt/lists/* \
