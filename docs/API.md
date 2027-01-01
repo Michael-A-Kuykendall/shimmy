@@ -1,4 +1,4 @@
-# API — Shimmy 2.7.1
+# API — Shimmy 2.7.2
 
 Shimmy provides a bounded OpenAI-compatible surface, not universal API parity.
 See [parameter compatibility](OPENAI_COMPAT.md), [access policy](CONFIGURATION.md)
@@ -60,7 +60,7 @@ produce typed errors rather than silent fallback/truncation. Admission rejects
 unsupported graph/kernel configurations. See [troubleshooting](TROUBLESHOOTING.md).
 GPU device loss remains a platform risk; a numerical comparison does not fix it.
 
-## Chat requests in 2.7.1
+## Chat requests in 2.7.2
 
 - **HTTP 400** (`unsupported_response_format`) means the requested output format is unavailable. Omit `response_format` or send `{"type":"text"}`. Validate structured output in your client.
 - **HTTP 422** for an unsupported template names the construct. Use a [listed GGUF](SUPPORTED_MODELS.md) and a message history its template supports. For example, remove tool replies from Llama 3.2 3B history when the error names `tojson`.

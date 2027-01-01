@@ -1,6 +1,6 @@
-# Native installation — Shimmy 2.7.1
+# Native installation — Shimmy 2.7.2
 
-Open the [v2.7.1 release](https://github.com/Michael-A-Kuykendall/shimmy/releases/tag/v2.7.1).
+Open the [v2.7.2 release](https://github.com/Michael-A-Kuykendall/shimmy/releases/tag/v2.7.2).
 Download the archive for your system and `BUNDLE-SHA256SUMS` from the same release.
 Check the archive before extracting it. Keep the bundled license files.
 Skip any platform without a matching archive and checksum.
@@ -12,7 +12,7 @@ Skip any platform without a matching archive and checksum.
 | macOS ARM64 | shimmy-macos-arm64.tar.gz |
 | Windows x86-64 | shimmy-windows-x86_64.zip |
 
-The 2.7.1 Linux binaries require glibc 2.34 or newer. The 2.7.0 Linux ARM64 binary required glibc 2.39.
+The 2.7.2 Linux binaries require glibc 2.34 or newer. The 2.7.0 Linux ARM64 binary required glibc 2.39.
 
 ## Linux x86-64
 
@@ -46,4 +46,4 @@ scoop bucket add shimmy https://github.com/Michael-A-Kuykendall/shimmy
 scoop install shimmy/shimmy
 ```
 
-Confirm `shimmy --version` reports 2.7.1. See [quickstart](quickstart.md) and [verified model coverage](SUPPORTED_MODELS.md).
+Confirm `shimmy --version` reports 2.7.2. See [quickstart](quickstart.md) and [verified model coverage](SUPPORTED_MODELS.md).

@@ -1,8 +1,8 @@
-# Features and boundaries — Shimmy 2.7.1
+# Features and boundaries — Shimmy 2.7.2
 
 A model is supported only if the engine admits it and its chat template produces the same token IDs as the reference renderer, token for token. The listed-template tests cover 15 cases across three models, six per Qwen3 model and three for Llama 3.2 3B.
 
-- Local CLI/server with default Airframe 0.4.7 dense GPU engine.
+- Local CLI/server with default Airframe 0.4.8 dense GPU engine.
 - Checked GGUF metadata/tensor admission shared with ShimmyTok 0.8.5.
 - Exact supported template/tokenizer preparation and request-isolated state.
 - Selected OpenAI-compatible model listing, JSON chat/text completions and

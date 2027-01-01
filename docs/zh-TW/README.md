@@ -2,9 +2,9 @@
 
 **語言：** [English](../../README.md) · [简体中文](../zh-CN/README.md) · **繁體中文**
 
-**Shimmy 2.7.1 · Airframe 0.4.7 · shimmyjinja 0.6.0**
+**Shimmy 2.7.2 · Airframe 0.4.8 · shimmyjinja 0.6.0**
 
-Shimmy 是本機 GGUF 推論伺服器與命令列工具，使用 **Airframe 0.4.7** Rust/WGSL GPU 推論引擎。僅提供明確限定的 OpenAI 相容介面，而非完整 OpenAI API 替代品。
+Shimmy 是本機 GGUF 推論伺服器與命令列工具，使用 **Airframe 0.4.8** Rust/WGSL GPU 推論引擎。僅提供明確限定的 OpenAI 相容介面，而非完整 OpenAI API 替代品。
 
 此版本修正 Qwen3 的對話範本。僅當引擎接受模型，且聊天範本產生的每個 token ID 都與參考渲染器一致時，才列為支援。測試涵蓋 Qwen3 0.6B、1.7B 各六例及 Llama 3.2 3B 三例。
 
@@ -13,7 +13,7 @@ Shimmy 是本機 GGUF 推論伺服器與命令列工具，使用 **Airframe 0.4.
 需要 Rust 工具鏈與適當 GPU 驅動：
 
 ```bash
-cargo install shimmy --version 2.7.1 --locked
+cargo install shimmy --version 2.7.2 --locked
 shimmy --version
 shimmy --ctx 512 --kv-quant f32 serve --model-path /path/to/model.gguf --bind 127.0.0.1:11435
 ```
@@ -30,7 +30,7 @@ Shimmy 2.6.7 / Airframe 0.4.6 在 **Apple M1（Virtual）、Apple Paravirtual Me
 
 在 macOS 上或使用 OpenGL 後端時，Airframe 會將提示詞分塊處理，每塊最多 64 個 token。`SHIMMY_PREFILL_CHUNK` 可設定分塊大小，在這些平台上超過 64 的值會限制為 64。
 
-當其他應用程式占用大部分 GPU 資源時，請求可能會失敗並傳回 HTTP 503（`gpu_execution_failed`）。伺服器仍在執行。請在 GPU 空閒後重試。
+其他應用程式占用大部分 GPU 資源時，請求會花更長時間。在 GPU 使用率為 98% 的測試中，請求耗時數十秒。讀取單一詞元的嵌入向量時，只有 GPU 在 30 秒內未回應，才會因讀取逾時傳回 HTTP 503（`gpu_execution_failed`）。伺服器仍在執行。
 
 ## HTTP 與安全性
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.7.2] — 2027-01-01
+
+### Fixed
+
+- Airframe 0.4.8 keeps waiting for a token embedding if a busy GPU driver reports an early timeout. The wait for each embedding is still limited to 30 seconds. This reduces premature HTTP 503 responses under load.
+
 ## [2.7.1] — 2027-01-01
 
 ### Fixed

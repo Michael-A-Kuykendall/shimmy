@@ -13,9 +13,9 @@ dependencies = [
 
 [[package]]
 name = "airframe"
-version = "0.4.7"
+version = "0.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "655c17be5f339d227812926d336e79c24d09a7f010a1abe72e045dcd76d8e15b"
+checksum = "a4ddd7caf495682bc44a9ad1af42d5c1f3acf7a7941a90a6d32d023cdfc16093"
 dependencies = [
  "aho-corasick",
  "airframe-observe",
@@ -2323,7 +2323,7 @@ dependencies = [
 
 [[package]]
 name = "shimmy"
-version = "2.7.1"
+version = "2.7.2"
 dependencies = [
  "airframe",
  "anyhow",

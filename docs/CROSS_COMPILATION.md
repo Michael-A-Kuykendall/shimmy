@@ -1,4 +1,4 @@
-# Build portability — Shimmy 2.7.1
+# Build portability — Shimmy 2.7.2
 
 Rust/wgpu portability is not executed native GPU certification. The release
 does not claim Windows/macOS/Linux/ARM inference correctness merely because a

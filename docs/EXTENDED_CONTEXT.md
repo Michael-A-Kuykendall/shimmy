@@ -1,4 +1,4 @@
-# Context capacity — Shimmy 2.7.1
+# Context capacity — Shimmy 2.7.2
 
 --ctx and SHIMMY_MAX_CTX configure capacity subject to validated model metadata,
 RoPE semantics and device limits. Increasing capacity does not enable arbitrary

@@ -1,17 +1,17 @@
-# Quickstart — Shimmy 2.7.1
+# Quickstart — Shimmy 2.7.2
 
 For native archives see [installation and checksum verification](BINARY_INSTALL.md).
 
 ## Install the coordinated crate
 
-Install Shimmy 2.7.1 from crates.io:
+Install Shimmy 2.7.2 from crates.io:
 
 ```bash
-cargo install shimmy --version 2.7.1 --locked
+cargo install shimmy --version 2.7.2 --locked
 shimmy --version
 ```
 
-This compiles the default Airframe 0.4.7 engine and needs a Rust toolchain,
+This compiles the default Airframe 0.4.8 engine and needs a Rust toolchain,
 platform build prerequisites and a working wgpu driver. Transitive dependencies
 may also require a native compiler/linker; the application being Rust/WGSL does
 not guarantee a Rust-only dependency build. Do not disable default
